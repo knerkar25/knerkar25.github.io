@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Nerkar · Data</title>
+<meta name="description" content="Kartik Nerkar — Data & Analytics Engineer in Toronto. SQL, Snowflake, Power BI, ETL pipelines and KPI reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: confident, playful engineer — a personal site that behaves like the work.
+IDEA: a data warehouse console — raw rows go in, insight comes out; every section is a query result.
+PICTURE: a live pipeline: messy source rows flow through a Snowflake transform node and stack into a bar chart.
+COLOUR and TYPE: ultramarine fields, white paper, hot coral accent; Space Grotesk titles, Inter body, JetBrains Mono for queries.
+LAYOUT: full-bleed bands; hero picture spans wide under the name; impact band in ultramarine; DAG career; schema skills; working console.
+*/
+:root{color-scheme:light;--bg:#ffffff;--ink:#0d0f1a;--soft:#5b5f73;--line:#e3e5ef;--card:#f5f6fb;--blue:#1d2bd8;--blue2:#e8eafd;--coral:#ff5a3c;--onblue:#ffffff;--sun:#ffc533}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0e18;--ink:#eef0ff;--soft:#a3a8c3;--line:#262a40;--card:#151729;--blue:#3341f0;--blue2:#1b1f45;--coral:#ff6b4f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0e18;--ink:#eef0ff;--soft:#a3a8c3;--line:#262a40;--card:#151729;--blue:#3341f0;--blue2:#1b1f45;--coral:#ff6b4f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px)}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 20px "Space Grotesk";text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+nav ul{display:flex;gap:18px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;color:var(--soft);font-weight:500;font-size:15px}
+nav ul a:hover{color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(32px,5vw,64px);padding-bottom:0}
+.hero h1{font-size:clamp(52px,10vw,132px);letter-spacing:-.03em}
+.hero h1 span{color:var(--blue)}
+.lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:20px}
+.lede p{font-size:clamp(17px,1.6vw,20px);margin:0;max-width:60ch;color:var(--soft)}
+.lede p b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:16px;transition:transform .2s}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.fig{position:relative;height:clamp(300px,38vw,460px);margin-top:28px;border-radius:28px;background:var(--blue2);overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.status{position:absolute;left:18px;bottom:14px;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* impact */
+.impact{background:var(--blue);color:var(--onblue);margin-top:clamp(40px,6vw,80px)}
+.impact h2{max-width:20ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;margin-top:40px;background:rgba(255,255,255,.18);border-radius:22px;overflow:hidden}
+.kpi{background:var(--blue);padding:28px 24px}
+.kpi b{display:block;font:700 clamp(44px,5vw,64px)/1 "Space Grotesk";letter-spacing:-.02em;white-space:nowrap}
+.kpi span{display:block;margin-top:10px;font-size:16px;opacity:.95}
+.kpi small{display:block;margin-top:6px;font-size:13px;opacity:.72}
+/* career DAG */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.head p{color:var(--soft);margin:0;max-width:46ch}
+.dag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.dag::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--line) 0 12px,transparent 12px 20px);z-index:0}
+.node{position:relative;z-index:1;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px;transition:border-color .2s,transform .2s}
+.node:hover{transform:translateY(-3px)}
+.node[aria-pressed=true]{border-color:var(--blue);box-shadow:0 10px 0 -2px var(--blue)}
+.node .when{font-size:13px;color:var(--soft)}
+.node h3{font-size:20px;margin:6px 0 4px}
+.node .role{font-size:15px;color:var(--soft)}
+.node .dot{position:absolute;top:-7px;right:16px;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.node[aria-pressed=true] .dot{background:var(--coral)}
+.detail{margin-top:26px;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.detail .q{font-size:13px;color:var(--soft);background:var(--bg);border-radius:12px;padding:14px;overflow-x:auto;white-space:pre}
+.detail h3{font-size:28px;margin-bottom:6px}
+.detail ul{margin:0;padding-left:20px}
+.detail li{margin:0 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--blue2);color:var(--ink)}
+/* schema */
+.schema{background:var(--card)}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tbl{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.tbl header{background:var(--ink);color:var(--bg);padding:12px 16px;font-size:14px;display:flex;justify-content:space-between}
+.tbl header em{font-style:normal;opacity:.6}
+.tbl ul{list-style:none;margin:0;padding:6px 0}
+.tbl li{display:flex;justify-content:space-between;gap:10px;padding:7px 16px;font-size:15px;border-bottom:1px dashed var(--line)}
+.tbl li:last-child{border:0}
+.tbl li small{color:var(--soft);font-size:13px}
+.tbl li:hover{background:var(--blue2)}
+/* console */
+.console{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px "JetBrains Mono",monospace;cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.term{background:#0b0c14;color:#e7e9ff;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(29,43,216,.6)}
+.term .bar{display:flex;gap:8px;padding:14px 18px;background:#161829;align-items:center;font-size:13px;color:#9aa0c7}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#ff5a3c}.term .bar i:nth-child(2){background:#ffc533}.term .bar i:nth-child(3){background:#4b58ff}
+.term .bar span{margin-left:8px}
+#out{height:360px;overflow-y:auto;padding:18px;font:14px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;word-break:break-word}
+#out .u{color:#ffc533}#out .k{color:#8f98ff}#out .e{color:#ff8a73}
+.prompt{display:flex;align-items:center;gap:10px;border-top:1px solid #23263d;padding:12px 18px}
+.prompt label{color:#ff5a3c;font:600 14px "JetBrains Mono",monospace}
+.prompt input{flex:1;background:transparent;border:0;color:#fff;font:16px "JetBrains Mono",monospace;min-height:40px}
+.prompt input:focus{outline:none}
+/* edu + contact */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:8px}
+.card{background:var(--card);border-radius:22px;padding:26px}
+.card h3{font-size:22px;margin-bottom:14px}
+.card p{margin:0 0 12px}.card p small{display:block;color:var(--soft);font-size:14px}
+.certs{display:flex;flex-wrap:wrap;gap:8px}
+.contact{background:var(--coral);color:#fff;text-align:center}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:14ch;margin:0 auto}
+.contact p{font-size:18px;margin:18px auto 30px;max-width:50ch}
+.contact .btn{border-color:#fff;color:#fff}.contact .btn.main{background:#fff;color:#d23a1d}
+.mail{font:600 clamp(18px,2.4vw,26px) "JetBrains Mono",monospace;margin-top:24px;word-break:break-all}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1240px;margin:0 auto}
+@media (max-width:900px){.dag{grid-template-columns:repeat(2,minmax(0,1fr))}.dag::before{display:none}.console,.detail{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.lede,.edu{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}nav ul{margin:0;gap:14px}.dag{grid-template-columns:minmax(0,1fr)}#out{height:300px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>KN</i>kartik.nerkar</a>
+  <ul><li><a href="#impact">Impact</a></li><li><a href="#pipeline">Experience</a></li><li><a href="#schema">Skills</a></li><li><a href="#console">Console</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <h1>Kartik<br><span>Nerkar.</span></h1>
+  <div class="lede">
+    <p><b>Data &amp; Analytics Engineer in Toronto.</b> For 4+ years I've built pipelines, models and dashboards across supply chain, sales, marketing and finance. Messy operational data goes in, and decisions leaders can act on come out.</p>
+    <div class="cta"><a class="btn main" href="#contact">Let's talk</a><a class="btn" href="#console">Query me →</a></div>
+  </div>
+  <div class="fig" aria-label="Animation: raw data from JDE, WMS, CRM and CSV sources flowing through a Snowflake transform into a growing bar chart">
+    <canvas id="pipe"></canvas>
+    <div class="status mono" id="stat">pipeline running · 0 rows loaded</div>
+  </div>
+</div></header>
+
+<section class="band impact" id="impact"><div class="wrap">
+  <h2>Impact, measured, because that's what I do.</h2>
+  <div class="kpis">
+    <div class="kpi"><b data-to="700" data-pre="$" data-suf="K+">$0</b><span>in revenue driven by funnel dashboards</span><small>Re/Max · Power BI</small></div>
+    <div class="kpi"><b data-to="30" data-suf="%">0%</b><span>fewer stock-outs from demand forecasting</span><small>Startup Inc · SQL + ETL</small></div>
+    <div class="kpi"><b data-to="80" data-suf="K+">0</b><span>customer records managed and kept clean</span><small>Startup Inc · SQL</small></div>
+    <div class="kpi"><b data-to="25" data-suf="%">0%</b><span>fewer manual data-entry errors</span><small>Peelle · Excel, VBA, SSMS</small></div>
+    <div class="kpi"><b data-to="0" data-suf=" min">0</b><span>downtime on a pricing-tool ETL migration I led</span><small>Peelle · SQL</small></div>
+  </div>
+</div></section>
+
+<section class="band" id="pipeline"><div class="wrap">
+  <div class="head"><h2>The career pipeline</h2><p>Each stage loads into the next. Select a node to see what ran there.</p></div>
+  <div class="dag" id="dag"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</div></section>
+
+<section class="band schema" id="schema"><div class="wrap">
+  <div class="head"><h2>Schema: kartik.skills</h2><p>The toolkit, organised the way I'd model it in a warehouse.</p></div>
+  <div class="tables" id="tables"></div>
+</div></section>
+
+<section class="band" id="console"><div class="wrap console">
+  <div>
+    <h2>Don't read the résumé. Query it.</h2>
+    <p style="color:var(--soft);max-width:44ch">This is a working console. Type <span class="mono">help</span>, try some SQL like <span class="mono">SELECT * FROM impact;</span>, or tap a query below.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>kartik@warehouse: ~</span></div>
+    <div id="out" role="log" aria-live="polite"></div>
+    <form class="prompt" id="form"><label for="cmd">SQL&gt;</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="type help"></form>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap edu">
+  <div class="card"><h3>Education</h3>
+    <p><b>Master's in Computer Science</b><small>Lakehead University, Canada</small></p>
+    <p><b>Bachelor's in Computer Engineering</b><small>Navrachana University, India</small></p>
+  </div>
+  <div class="card"><h3>Certifications</h3><div class="certs" id="certs"></div></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Got data that needs a story?</h2>
+  <p>I'm open to data and analytics roles where numbers drive the business. Let's talk.</p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn main" href="mailto:knerkar25@gmail.com">Email me</a>
+    <button class="btn" id="copy" type="button">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/kartik-nerkar-5a6710197/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/knerkar25" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="mail">knerkar25@gmail.com</div>
+</div></section>
+
+<footer><span>© 2026 Kartik Nerkar · Toronto, ON</span><span class="mono">SELECT 'thanks' FROM visitors;</span></footer>
+
+<script>
+{
+const jobs=[
+ {id:'mb',co:'Martin Brower',sub:"McDonald's supply chain partner",role:'Business Data Analyst',when:'May 2025 – Present',where:'Toronto',
+  pts:['Build and run ETL/ELT ingestion pipelines in Snowflake with stored procedures, window functions and tuned SQL to standardise and migrate data across systems.','Design Snowflake data models with incremental loads and partitioning, and use Cortex Code to speed up development and query performance.','Ship executive and operational Power BI reporting with automated refreshes and scorecards, tracking monthly KPIs such as reliability and productivity.','Build Streamlit apps for workflow automation and self-service analytics, and run root-cause and variance analysis on large OLTP datasets.'],
+  tags:['Snowflake','Cortex Code','Streamlit','Power BI','JDE','Infios WMS','Manhattan WMS','Samsara']},
+ {id:'pe',co:'The Peelle Company',sub:'Manufacturing',role:'SQL Data Analyst',when:'Jun 2024 – May 2025',where:'Toronto',
+  pts:['Led the ETL migration of a SQL-integrated pricing and analytics tool with zero downtime.','Built Power BI dashboards for operational and customer KPIs, contributing to a 15% efficiency improvement.','Automated reporting with Excel, VBA and SSMS, cutting manual data-entry errors by 25%.','Improved pipeline design with engineers in Agile sprints, reducing processing timelines by 20%.'],
+  tags:['SQL','SSMS','Power BI','VBA','ETL']},
+ {id:'rm',co:'Re/Max Real Estate',sub:'Sales & Marketing, Re/Max Millennium',role:'Data Analyst',when:'Dec 2022 – Jun 2024',where:'Toronto',
+  pts:['Built Power BI customer-journey and conversion-funnel dashboards that lifted deal closures by 15% and helped drive $700K+ in revenue.','Automated social-media data pipelines with Zapier, cutting manual processing time by 30%.','Ran CRM, omnichannel, SEO and SEM analytics to optimise paid search and organic growth.','Built Python predictive models (Pandas, NumPy) for pricing and customer behaviour.'],
+  tags:['Power BI','Python','CRM analytics','Zapier','SEO/SEM']},
+ {id:'su',co:'Startup Inc',sub:'Inventory Management team',role:'Junior Data Analyst',when:'Jan 2022 – Nov 2022',where:'Remote',
+  pts:['Forecast demand with predictive models, reducing stock-outs by 30%.','Analysed purchase behaviour with SQL to shape targeted campaigns that raised lead conversion by 20%.','Managed an 80K+ customer database and automated lead generation.','Built SQL, Tableau and Excel dashboards that cut decision-making time by 15%.'],
+  tags:['SQL','Tableau','Excel','Forecasting']}
+];
+const skills=[
+ ['engineering','Data engineering',['Advanced SQL','Snowflake','Cortex Code','ETL / ELT pipelines','Data modeling','Data quality']],
+ ['analytics','Analytics & BI',['Power BI Desktop','DAX','Dashboarding','KPI design','Forecasting & analysis']],
+ ['code','Programming',['SQL','Python','R','JavaScript']],
+ ['platforms','Tools & platforms',['BigQuery','SSMS','Tableau','Looker','Power Automate','Git','Jira']],
+ ['leadership','Leadership & delivery',['Stakeholder management','Requirements gathering','Agile delivery','Data storytelling','Mentorship']]
+];
+const certs=['Google Data Analytics','SAS Programming','Advanced SQL for Data Science','Scrum Certification','Excel for Data Analysis','Data Analysis with R'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* career DAG */
+const dag=document.getElementById('dag'),detail=document.getElementById('detail');
+dag.innerHTML=jobs.map(j=>`<button class="node" type="button" data-id="${j.id}" aria-pressed="false"><span class="dot"></span><span class="when">${j.when}</span><h3>${esc(j.co)}</h3><span class="role">${j.role}</span></button>`).join('');
+function show(id){
+  const j=jobs.find(x=>x.id===id);
+  dag.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.id===id));
+  detail.innerHTML=`<div><div class="q mono">SELECT *\nFROM career\nWHERE company =\n  '${esc(j.co)}';</div></div><div><h3>${esc(j.role)}</h3><p style="margin:0 0 16px;color:var(--soft)">${esc(j.co)} · ${esc(j.sub)} · ${j.where} · ${j.when}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="tags">${j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`;
+}
+dag.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)show(n.dataset.id)});
+show('mb');
+
+/* schema */
+document.getElementById('tables').innerHTML=skills.map(([t,label,cols])=>`<div class="tbl"><header class="mono"><span>skills.${t}</span><em>${cols.length} cols</em></header><ul>${cols.map(c=>`<li><span>${esc(c)}</span><small class="mono">✓</small></li>`).join('')}</ul></div>`).join('');
+document.getElementById('certs').innerHTML=certs.map(c=>`<span class="tag">${esc(c)}</span>`).join('');
+
+/* KPI count-up */
+const kpis=document.querySelectorAll('.kpi b');
+const fmt=(el,v)=>el.textContent=(el.dataset.pre||'')+Math.round(v)+(el.dataset.suf||'');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const kio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;kio.unobserve(e.target);const el=e.target,to=+el.dataset.to;if(reduce||!to){fmt(el,to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400);fmt(el,to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
+kpis.forEach(k=>kio.observe(k));
+
+/* console */
+const out=document.getElementById('out'),form=document.getElementById('form'),cmd=document.getElementById('cmd');
+function line(text,cls){const d=document.createElement('div');if(cls)d.className=cls;d.textContent=text;out.appendChild(d);out.scrollTop=out.scrollHeight}
+const pad=(s,n)=>(s+' '.repeat(n)).slice(0,n);
+const cmds={
+ help:()=>`Available queries:\n  whoami                      who is this?\n  SELECT * FROM experience;   career history\n  SELECT * FROM impact;       numbers I've moved\n  SELECT * FROM skills;       the toolkit\n  SELECT * FROM education;    degrees + certs\n  contact                     how to reach me\n  hire kartik                 you know you want to\n  clear                       wipe the screen`,
+ whoami:()=>`Kartik Nerkar\nData & Analytics Engineer · Toronto, ON\n4+ years turning operational data into decisions\nacross supply chain, sales, marketing and finance.`,
+ experience:()=>'company              | role                  | period\n'+'-'.repeat(66)+'\n'+jobs.map(j=>`${pad(j.co,20)} | ${pad(j.role,21)} | ${j.when}`).join('\n')+`\n(${jobs.length} rows)`,
+ impact:()=>`metric                         | value\n${'-'.repeat(44)}\nrevenue driven (Re/Max)        | $700K+\nstock-out reduction            | 30%\nlead conversion lift           | 20%\ndeal closure lift              | 15%\ndata-entry errors cut          | 25%\nmanual processing time cut     | 30%\nmigration downtime             | 0\n(7 rows)`,
+ skills:()=>skills.map(([t,,c])=>`skills.${t}: ${c.join(', ')}`).join('\n'),
+ education:()=>`MSc Computer Science — Lakehead University, Canada\nBE Computer Engineering — Navrachana University, India\n\ncerts: ${certs.join(' · ')}`,
+ contact:()=>`email   knerkar25@gmail.com\ngithub  github.com/knerkar25\nwhere   Toronto, ON`,
+ hire:()=>`INSERT INTO team (name) VALUES ('Kartik Nerkar');\n1 row inserted. Excellent decision.\n→ knerkar25@gmail.com`
+};
+function run(raw){
+  const q=raw.trim();if(!q)return;
+  line('SQL> '+q,'u');
+  let k=q.toLowerCase().replace(/;+\s*$/,'').trim();
+  const m=k.match(/^select\s+.+\s+from\s+(\w+)/);if(m)k=m[1];
+  if(k.startsWith('sudo'))k='hire';
+  if(k.startsWith('hire'))k='hire';
+  if(k==='career')k='experience';
+  if(k==='clear'){out.textContent='';return}
+  if(k.startsWith('drop')){line("ERROR: permission denied. Nice try though.",'e');return}
+  if(cmds[k])line(cmds[k](),'k');else line(`ERROR: relation "${k}" does not exist. Type help.`,'e');
+}
+form.addEventListener('submit',e=>{e.preventDefault();run(cmd.value);cmd.value=''});
+const chipList=['whoami','SELECT * FROM experience;','SELECT * FROM impact;','SELECT * FROM skills;','hire kartik'];
+const chips=document.getElementById('chips');
+chips.innerHTML=chipList.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)run(b.textContent)});
+line('Connected to kartik_warehouse (Snowflake-flavoured).','k');line("Type help to see what you can query.",'k');
+
+/* copy email */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('knerkar25@gmail.com');cp.textContent='Copied ✓'}catch(_){cp.textContent='knerkar25@gmail.com'}setTimeout(()=>cp.textContent='Copy email',2200)});
+
+/* hero pipeline */
+const cv=document.getElementById('pipe'),ctx=cv.getContext('2d'),stat=document.getElementById('stat');
+let W=0,H=0,parts=[],heights=[],loaded=0,hold=0;
+const targets=[.32,.48,.42,.66,.78,.95];
+const srcs=['JDE','WMS','CRM','CSV'];
+function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!heights.length)heights=targets.map(()=>0)}
+const cvo=new ResizeObserver(size);cvo.observe(cv);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function geo(){
+  const narrow=W<520;
+  return{narrow,sx:narrow?W*.12:W*.09,nx:W*.46,ny:H*.5,nw:narrow?W*.24:Math.min(220,W*.2),nh:narrow?56:76,bx0:W*.66,bx1:W*.95,base:H*.84,maxH:H*.66};
+}
+function bez(a,b,c,t){return(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c}
+function spawn(g){
+  const i=Math.floor(Math.random()*4),sy=H*(.2+i*.2);
+  const cols=[css('--coral'),css('--sun'),css('--soft'),css('--blue')];
+  parts.push({stage:0,t:0,sx:g.sx+28,sy,ey:g.ny+(Math.random()-.5)*g.nh*.5,col:cols[Math.floor(Math.random()*4)],sp:.006+Math.random()*.006,r:2.5+Math.random()*2.5});
+}
+function pickBar(){const open=targets.map((t,i)=>i).filter(i=>heights[i]<targets[i]);return open.length?open[Math.floor(Math.random()*open.length)]:-1}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function frame(){
+  if(!W){requestAnimationFrame(frame);return}
+  const g=geo(),ink=css('--ink'),blue=css('--blue'),coral=css('--coral'),soft=css('--soft'),bg=css('--bg');
+  ctx.clearRect(0,0,W,H);
+  /* source chips */
+  ctx.font=`600 ${g.narrow?11:13}px "JetBrains Mono",monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+  srcs.forEach((s,i)=>{const y=H*(.2+i*.2);rr(g.sx-28,y-15,56,30,8);ctx.fillStyle=bg;ctx.fill();ctx.strokeStyle=soft;ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=ink;ctx.fillText(s,g.sx,y)});
+  /* transform node */
+  rr(g.nx-g.nw/2+6,g.ny-g.nh/2+8,g.nw,g.nh,16);ctx.fillStyle='rgba(0,0,0,.12)';ctx.fill();
+  rr(g.nx-g.nw/2,g.ny-g.nh/2,g.nw,g.nh,16);ctx.fillStyle=blue;ctx.fill();
+  ctx.fillStyle='#fff';ctx.font=`700 ${g.narrow?13:17}px "Space Grotesk",sans-serif`;ctx.fillText('❄ Snowflake',g.nx,g.ny-(g.narrow?7:10));
+  ctx.font=`${g.narrow?10:12}px "JetBrains Mono",monospace`;ctx.globalAlpha=.8;ctx.fillText('clean · model · KPI',g.nx,g.ny+(g.narrow?10:14));ctx.globalAlpha=1;
+  /* bars */
+  const n=targets.length,gap=g.narrow?5:10,bw=(g.bx1-g.bx0-gap*(n-1))/n;
+  ctx.strokeStyle=soft;ctx.globalAlpha=.4;ctx.beginPath();ctx.moveTo(g.bx0-6,g.base+.5);ctx.lineTo(g.bx1+4,g.base+.5);ctx.stroke();ctx.globalAlpha=1;
+  heights.forEach((h,i)=>{const x=g.bx0+i*(bw+gap),hh=h*g.maxH;if(hh>0){rr(x,g.base-hh,bw,hh,6);ctx.fillStyle=i===n-1?coral:blue;ctx.fill()}});
+  if(!g.narrow){ctx.fillStyle=soft;ctx.font='12px Inter,sans-serif';ctx.fillText('insight',(g.bx0+g.bx1)/2,g.base+18)}
+  /* particles */
+  if(!reduce&&hold<=0&&parts.length<140&&Math.random()<.55)spawn(g);
+  for(const p of parts){
+    p.t+=p.sp;
+    if(p.stage===0){
+      p.x=bez(p.sx,(p.sx+g.nx)/2,g.nx-g.nw/2,p.t);p.y=bez(p.sy,p.sy,p.ey,p.t);
+      if(p.t>=1){p.stage=1;p.t=0;p.sp*=2.4}
+    }else if(p.stage===1){
+      p.x=g.nx-g.nw/2+g.nw*p.t;p.y=p.ey;
+      if(p.t>=1){p.stage=2;p.t=0;p.sp/=2.4;p.bar=pickBar();p.col=p.bar===n-1?coral:css('--sun');if(p.bar<0)p.dead=1}
+    }else{
+      const bxc=g.bx0+p.bar*(bw+gap)+bw/2,ty=g.base-heights[p.bar]*g.maxH;
+      p.x=bez(g.nx+g.nw/2,(g.nx+g.nw/2+bxc)/2,bxc,p.t);p.y=bez(p.ey,p.ey-H*.25,ty,p.t);
+      if(p.t>=1){p.dead=1;heights[p.bar]=Math.min(targets[p.bar],heights[p.bar]+.022);loaded++}
+    }
+    if(p.stage!==1||p.t<.05||p.t>.95){ctx.globalAlpha=p.stage===1?.0:1;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalAlpha=1}
+  }
+  parts=parts.filter(p=>!p.dead);
+  if(hold>0){hold--;if(hold===0){heights=targets.map(()=>0)}}
+  else if(heights.every((h,i)=>h>=targets[i]))hold=150;
+  stat.textContent=`pipeline running · ${loaded.toLocaleString()} rows loaded`;
+  if(!reduce)requestAnimationFrame(frame);
+}
+if(reduce){heights=targets.slice();setTimeout(()=>{size();heights=targets.slice();frame();stat.textContent='pipeline ready'},60)}else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
